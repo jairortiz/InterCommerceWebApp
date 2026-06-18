@@ -1,73 +1,67 @@
-# React + TypeScript + Vite
+# InterCommerce Web App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SPA de e-commerce construida con React + TypeScript que consume la API de
+[DummyJSON](https://dummyjson.com). Incluye catálogo con scroll infinito y
+filtros persistentes en la URL, detalle de producto y carrito con persistencia.
 
-Currently, two official plugins are available:
+## Demo en vivo
+<URL de Vercel/Netlify>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack y justificación
 
-## React Compiler
+| Librería | Uso | Por qué |
+|---|---|---|
+| **Vite** | Build/dev server | Arranque y HMR muy rápidos; build moderno ESM. |
+| **TypeScript** | Tipado | Interfaces estrictas para API, carrito y props. Cero `any`. |
+| **TanStack Query** | Estado de servidor | Caché, reintentos, invalidación y `useInfiniteQuery` para el scroll infinito. |
+| **React Router** | Routing | Rutas dinámicas (`/product/:id`) y `useSearchParams` para filtros en la URL. |
+| **Zustand** | Estado global (carrito) | Mínimo boilerplate; acciones estables; middleware `persist` para LocalStorage. |
+| **Tailwind CSS** | Estilos | Diseño Mobile First rápido y consistente. |
+| **Axios** | Cliente HTTP | Interceptores para manejo centralizado de errores. |
+| **react-hot-toast** | Feedback | Toasts al agregar al carrito, sin reinventar el componente. |
+| **DOMPurify** | Seguridad | Sanitiza HTML de la descripción (prevención de XSS). |
+| **react-error-boundary** | Robustez | Error Boundary global declarativo. |
+| **Jest + RTL** | Testing | Test de integración del flujo de carrito. |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+##  Arquitectura (separación de capas)
 
-## Expanding the ESLint configuration
+src/
+├── services/   # Capa de red: cliente axios + interceptores. Solo HTTP.
+├── hooks/      # Lógica de negocio: custom hooks y consumo de estado.
+├── store/      # Estado global del carrito (Zustand + persist).
+├── lib/        # Utilidades puras: cálculos del carrito, sanitización, queryClient.
+├── components/ # UI pura y de composición. Sin lógica de negocio.
+├── pages/      # Composición de vistas (arman componentes + hooks).
+└── types/      # Interfaces TypeScript (API, carrito, props).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+**Principio:** los componentes no contienen lógica de negocio. Los cálculos del
+carrito (subtotal, impuestos, total) viven en `lib/cartCalculations.ts` como
+funciones puras; la vista solo consume el resultado vía `useCartTotals`.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Decisiones técnicas
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Filtros en la URL:** `useProductFilters` usa `useSearchParams` como única
+  fuente de verdad. Recargar o compartir el enlace conserva búsqueda y categoría.
+- **Infinite Scroll:** `useInfiniteQuery` + `IntersectionObserver`
+  (`useIntersectionObserver`) con `rootMargin` para precargar antes del borde.
+- **Caché:** `staleTime` de 5 min para productos; categorías con `staleTime: Infinity`.
+- **Optimización:** `React.memo` en items de listas, `useCallback` en handlers que
+  bajan a componentes memoizados, `useMemo` para listas/cálculos derivados. No se
+  usó `useCallback` en las acciones de Zustand porque ya son referencialmente estables.
+- **Errores:** interceptor de axios normaliza 404/500/red; Error Boundary global
+  captura errores de render; ruta `*` para 404 de navegación.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Instalación y ejecución
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+```bash
+# 1. Instalar dependencias
+npm install
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+# 2. Entorno de desarrollo
+npm run dev
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+# 3. Build de producción
+npm run build
+
+# 4. Preview del build
+npm run preview
