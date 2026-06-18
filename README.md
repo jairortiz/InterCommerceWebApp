@@ -4,7 +4,7 @@ SPA de e-commerce construida con React + TypeScript que consume la API de [Dummy
 
 ## 🔗 Demo en vivo
 
-https://inter-commerce-web-cyqhtfqt6-connect-ai-s-projects.vercel.app/
+https://inter-commerce-web-app-eight.vercel.app?_vercel_share=kxVl0rT8yC5ECco0z9ITDoTDFYoBIW81
 
 ## 🧱 Stack y justificación
 
