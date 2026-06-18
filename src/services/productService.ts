@@ -1,5 +1,5 @@
 import { apiClient } from "./apiClient";
-import type { Product, ProductsResponse } from "../types";
+import { Category, type Product, type ProductsResponse } from "../types";
 
 interface GetProductsParams {
   limit?: number;
@@ -29,7 +29,7 @@ export async function getProducts(
   }
 
   // Listado general
-  const { data } = await apiClient.get<ProductsResponse>("products/", {
+  const { data } = await apiClient.get<ProductsResponse>("/products", {
     params: {limit, skip}
   })
   return data;
@@ -39,3 +39,12 @@ export async function getProductById(id: number): Promise<Product>{
   const {data} = await apiClient.get<Product>(`/products/${id}`);
   return data;
 }
+
+export async function getCategories() : Promise<Category[]> {
+  const {data} = await apiClient.get<Category[]>("/products/categories");
+    return data;  
+}
+
+
+  
+
