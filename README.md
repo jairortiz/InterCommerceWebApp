@@ -5,7 +5,7 @@ SPA de e-commerce construida con React + TypeScript que consume la API de
 filtros persistentes en la URL, detalle de producto y carrito con persistencia.
 
 ## Demo en vivo
-<URL de Vercel/Netlify>
+<[URL de Vercel/Netlify](https://inter-commerce-web-cyqhtfqt6-connect-ai-s-projects.vercel.app/)>
 
 ## Stack y justificación
 
