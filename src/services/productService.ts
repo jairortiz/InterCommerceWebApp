@@ -1,5 +1,5 @@
 import { apiClient } from "./apiClient";
-import { Category, type Product, type ProductsResponse } from "../types";
+import { type Category, type Product, type ProductsResponse } from "../types";
 
 interface GetProductsParams {
   limit?: number;
