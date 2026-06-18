@@ -19,6 +19,7 @@ export function Layout() {
           </Link>
           <button
             type="button"
+            aria-label="Abrir carrito"
             onClick={() => setCartOpen(true)}
             className="relative rounded-lg border px-3 py-2 text-sm"
           >
