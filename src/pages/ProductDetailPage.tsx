@@ -3,6 +3,8 @@ import { useCartStore } from "../store/cartStore";
 import { useParams, Link } from "react-router-dom";
 import { useProduct } from "../hooks/useProduct";
 import { ProductSkeleton } from "../components/ProductSkeleton";
+import { sanitizeHtml } from "../lib/sanitize";
+
 
 export default function ProductDetailPage() {
   const { id } = useParams<{ id: string }>();
@@ -70,12 +72,14 @@ export default function ProductDetailPage() {
               ⭐ {product.rating} · Stock: {product.stock}
             </span>
           </div>
+          {/* Descripción sanitizada con DOMPurify antes de inyectar HTML.
+              Evita XSS si la API devolviera <script> u onerror inyectados. */}
+          <div
+            className="text-gray-700"
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.description) }}
+          />
 
-          {/* Pendiente sanitizacióno de html */}
-          <p className="text-gray-700">{product.description}</p>
-
-          {/* Placeholder del botón: Pendiente conectar al carrito*/}
-                    <button
+            <button
             type="button"
             onClick={() => {
               addItem(product);

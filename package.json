@@ -13,6 +13,7 @@
   "dependencies": {
     "@tanstack/react-query": "^5.101.0",
     "axios": "^1.18.0",
+    "dompurify": "^3.4.11",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-error-boundary": "^6.1.2",
@@ -30,6 +31,7 @@
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.1",
+    "@types/dompurify": "^3.0.5",
     "@types/jest": "^30.0.0",
     "@types/node": "^24.12.3",
     "@types/react": "^19.2.14",
